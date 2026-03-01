@@ -1,0 +1,1214 @@
+/*
+ * Author       : senitha2410667_ssn
+ * Generated on : 01-Mar-2026 19:43:30
+ * Version      : 1.0
+ */
+ application "Faculty Leave Request and Substitution Application"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+ 	forms
+	{
+		form Faculty_Form
+		{
+			displayname = "Faculty Form"
+			success message = "Faculty Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have Faculty_Name
+			(
+    			type = text
+				displayname = "Faculty Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 115
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Subjects
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Hod_Form
+		{
+			displayname = "Hod Form"
+			success message = "Hod Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Hod_Name
+			(
+    			type = text
+				displayname = "Hod Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number1
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Department
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Leave_Request
+		{
+			displayname = "Leave Request"
+			success message = "Leave Request Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Faculty
+			(
+				type = picklist	
+				values  = Faculty_Form.ID
+    			displayformat = [Faculty_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Leave_Type
+			(
+				type = picklist
+				displayname = "Leave Type"
+				maxchar = 100
+				values = {"Casual","Sick","OD"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have From_Date
+			(
+    			type = date
+				displayname = "From Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have To_Date
+			(
+    			type = date
+				displayname = "To Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reason_for_Leave
+			(
+    			type = textarea
+				displayname = "Reason for Leave"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Pending","Approved","Rejected"}
+				initial value = "Pending"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Substitute_Faculty_Name
+			(
+				type = picklist	
+				displayname = "Substitute Faculty Name"
+				values  = Faculty_Form.ID
+    			displayformat = [Faculty_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Leave_Summary
+			(
+    			type = formula
+				displayname = "Leave Summary"
+				value =  input.Faculty + " - " + input.From_Date
+				visibility = false
+				display type = text
+				format = plaintext
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Hod_Name
+			(
+				type = picklist	
+				displayname = "Hod Name"
+				values  = Hod_Form.ID
+    			displayformat = [Hod_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Hod_Email
+			(
+    			type = email
+				displayname = "Hod Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Substitution_Assignment
+		{
+			displayname = "Substitution Assignment"
+			success message = "Substitution Assignment Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Leave_Request
+			(
+				type = picklist	
+				displayname = "Leave Request"
+				values  = Leave_Request.ID
+    			displayformat = [Leave_Summary]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Original_Faculty
+			(
+				type = picklist	
+				displayname = "Original Faculty"
+				values  = Faculty_Form.ID
+    			displayformat = [Faculty_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Substitute_Faculty
+			(
+				type = picklist	
+				displayname = "Substitute Faculty"
+				values  = Faculty_Form.ID
+    			displayformat = [Faculty_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Assigned_Date
+			(
+    			type = date
+				displayname = "Assigned Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Class
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Subject_field
+			(
+    			type = text
+				displayname = "Subject"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Pending","Completed"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Faculties
+		{
+			displayName = "All Faculties"
+			show all rows from Faculty_Form    
+			(
+				Faculty_Name as "Faculty Name"
+				Email
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Department
+				Subjects
+			)
+		}
+		default list All_Leave_Requests
+		{
+			displayName = "All Leave Requests"
+			show all rows from Leave_Request    
+			(
+				Faculty
+				Leave_Type as "Leave Type"
+				From_Date as "From Date"
+				To_Date as "To Date"
+				Reason_for_Leave as "Reason for Leave"
+				Status
+				Substitute_Faculty_Name as "Substitute Faculty Name"
+				Leave_Summary as "Leave Summary"
+				Hod_Name as "Hod Name"
+				Hod_Email as "Hod Email"
+			)
+		}
+		default list All_Substitution_Assignments
+		{
+			displayName = "All Substitution Assignments"
+			show all rows from Substitution_Assignment    
+			(
+				Leave_Request as "Leave Request"
+				Original_Faculty as "Original Faculty"
+				Substitute_Faculty as "Substitute Faculty"
+				Assigned_Date as "Assigned Date"
+				Class
+				Subject_field as "Subject"
+				Status
+			)
+		}
+		default list All_Hods
+		{
+			displayName = "All Hods"
+			show all rows from Hod_Form    
+			(
+				Hod_Name as "Hod Name"
+				Email
+				Phone_Number1 as "Phone Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Department
+			)
+		}
+	}
+	pages
+	{
+		page Admin_Dashboard
+		{
+			displayname = "Admin Dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Total Leave Requests'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#000000'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = '#FFFFFF'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t  value = 'thisapp.Leave_Request.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total leave requests'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#8A3DFB'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n\n\t\tcriteria = 'Status == &quot;Pending&quot;'\n\t  value = 'thisapp.Leave_Request.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Pending Leave Requests'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\ttype = 'Pie'\n\txtitle = 'Leave Status'\n\tytitle = 'Number of Requests'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Leave_Request'\n\txfield = 'Status'\n\tyfields = 'count:Leave_Type'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Leave_Requests'\n\t\tcriteriaString = 'Status == &quot;Pending&quot;'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n\n/>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+		workflow
+		{
+		form
+		{
+			New_Leave_Request as "New Leave Request"
+			{
+				type =  form
+				form = Leave_Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "zoho.adminuserid"
+							to : "senitha2410667@ssn.edu.in","hod@college.edu"
+							subject : "New Leave Request Submitted"
+							message : "<div>A new leave request has been submitted. <br></div><div><br></div><div>Faculty: ${Faculty}<br></div><div>From Date: ${From Date}<br></div><div>To Date: ${To Date}<br></div><div>Reason: ${Reason}<br></div><div><br></div><div>Please review the request.<br></div>"
+						)
+					}
+					actions 
+					{
+						custom deluge script
+						(
+											// Get HOD email from lookup
+										hodEmail = "";
+										if(input.Hod_Name != null)
+										{
+											hodEmail = input.Hod_Name.get("Email");
+										}
+										// Admin email (change this to your actual admin email)
+										adminEmail = "admin@college.edu";
+										// Send mail
+										sendmail
+										[
+											from :zoho.loginuserid
+											to :{hodEmail,adminEmail}
+											subject :"New Leave Request Submitted"
+											message :"A new leave request has been submitted.\n\n" + "Faculty: " + input.Faculty.toString() + "\nLeave Type: " + input.Leave_Type + "\nFrom Date: " + input.From_Date.toString() + "\nTo Date: " + input.To_Date.toString() + "\nReason: " + input.Reason_for_Leave + "\n\nPlease review the request."
+										]
+						)
+					}
+				}
+
+			}
+			Send_Substitute_Notificat as "Send Substitute Notification"
+			{
+				type =  form
+				form = Leave_Request
+
+				record event = on edit
+
+				on success
+				{
+					actions  (Status == "Approved")
+					{
+						custom deluge script
+						(
+											subRec = Faculty_Form[ID == input.Substitute_Faculty_Name];
+										subEmail = subRec.Email;
+										sendmail
+										[
+											from :zoho.loginuserid
+											to :subEmail
+											subject :"Substitution Assigned"
+											message :"You have been assigned as substitute faculty.\n\nOriginal Faculty: " + input.Faculty.toString() + "\nFrom Date: " + input.From_Date.toString() + "\nTo Date: " + input.To_Date.toString()
+										]
+						)
+					}
+				}
+
+			}
+			Hod_email as "Hod email"
+			{
+				type =  form
+				form = Leave_Request
+
+				record event = on add
+
+				on user input of Hod_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Hod_Name != null)
+										{
+											input.Hod_Email = input.Hod_Name.get("Email");
+										}
+						)
+					}
+				}
+
+			}
+			Hod_mail_automatic as "Hod mail automatic"
+			{
+				type =  form
+				form = Leave_Request
+
+				record event = on add or edit
+
+				on user input of Hod_Name
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Hod_Name != null)
+										{
+											input.Hod_Email = input.Hod_Name.get("Email");
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	web
+	{
+		forms
+		{
+			form Faculty_Form
+			{
+				label placement = left
+			}
+			form Hod_Form
+			{
+				label placement = left
+			}
+			form Leave_Request
+			{
+				label placement = left
+			}
+			form Substitution_Assignment
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Faculties
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Faculty_Name as "Faculty Name"
+								Email
+								Phone_Number1 as "Phone Number"
+								Department
+								Subjects
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Faculty_Name as "Faculty Name"
+								Email
+								Phone_Number1 as "Phone Number"
+								Department
+								Subjects
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Leave_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Faculty
+								Leave_Type as "Leave Type"
+								From_Date as "From Date"
+								To_Date as "To Date"
+								Reason_for_Leave as "Reason for Leave"
+								Status
+								Substitute_Faculty_Name as "Substitute Faculty Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Faculty
+								Leave_Type as "Leave Type"
+								From_Date as "From Date"
+								To_Date as "To Date"
+								Reason_for_Leave as "Reason for Leave"
+								Status
+								Substitute_Faculty_Name as "Substitute Faculty Name"
+								Leave_Summary as "Leave Summary"
+								Hod_Name as "Hod Name"
+								Hod_Email as "Hod Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Substitution_Assignments
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Leave_Request as "Leave Request"
+								Original_Faculty as "Original Faculty"
+								Substitute_Faculty as "Substitute Faculty"
+								Assigned_Date as "Assigned Date"
+								Class
+								Subject_field as "Subject"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Leave_Request as "Leave Request"
+								Original_Faculty as "Original Faculty"
+								Substitute_Faculty as "Substitute Faculty"
+								Assigned_Date as "Assigned Date"
+								Class
+								Subject_field as "Subject"
+								Status
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Hods
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Hod_Name as "Hod Name"
+								Email
+								Phone_Number1 as "Phone Number"
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Hod_Name as "Hod Name"
+								Email
+								Phone_Number1 as "Phone Number"
+								Department
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Faculties
+				{
+					displayname = "Faculties"
+					icon = "business-businessman-03"
+					form  Faculty_Form
+					{
+						icon = "business-businessman-03"
+					}
+					report All_Faculties
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Leave_Requests
+				{
+					displayname = "Leave Requests"
+					icon = "business-money-12"
+					form  Leave_Request
+					{
+						icon = "media-1-action-74"
+					}
+					report All_Leave_Requests
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Substitution_Assignments
+				{
+					displayname = "Substitution Assignments"
+					icon = "tech-2-p-heart"
+					form  Substitution_Assignment
+					{
+						icon = "shopping-bitcoin"
+					}
+					report All_Substitution_Assignments
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Admin_Dashboard
+				{
+					displayname = "Admin Dashboard"
+					icon = "ui-1-dashboard-half"
+					page Admin_Dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Hods
+				{
+					displayname = "Hods"
+					icon = "tech-desktop"
+					form  Hod_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Hods
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Faculty_Form
+			{
+				label placement = auto
+			}
+			form Hod_Form
+			{
+				label placement = auto
+			}
+			form Leave_Request
+			{
+				label placement = auto
+			}
+			form Substitution_Assignment
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = green
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Faculty_Form
+			{
+				label placement = auto
+			}
+			form Hod_Form
+			{
+				label placement = auto
+			}
+			form Leave_Request
+			{
+				label placement = auto
+			}
+			form Substitution_Assignment
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = green
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
